@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shreya Raskar - Python Developer Portfolio">
+<title>Shreya Raskar | Python Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple: #8055d9;
+  --pink: #ee83b9;
+  --dark: #241b35;
+  --muted: #71677e;
+  --bg: #fdfaff;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+}
+
+a { text-decoration: none; }
+
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  background: rgba(255,255,255,.94);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 20px #34204c0c;
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.logo span { color: var(--pink); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a:hover { color: var(--purple); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(120deg,#f1e7ff,#ffe9f4,#e8f8f2);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,5vw,62px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero h2 {
+  color: #dc70ad;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 540px;
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: var(--purple);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s;
+  border: 2px solid var(--purple);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #8055d944;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--purple);
+}
+
+.code-window {
+  background: #251c38;
+  border-radius: 20px;
+  padding: 28px;
+  color: #f3c9e9;
+  box-shadow: 0 20px 45px #36224d30;
+  position: relative;
+}
+
+.window-top {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.code-window pre {
+  font-size: 13px;
+  line-height: 2;
+  white-space: pre-wrap;
+  color: #d8c9f5;
+}
+
+.code-window .highlight { color: #f5a2d0; }
+
+.floating {
+  position: absolute;
+  right: -20px;
+  top: -25px;
+  font-size: 40px;
+  background: white;
+  border-radius: 50%;
+  padding: 12px;
+}
+
+section { padding: 85px 0; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title small {
+  color: var(--purple);
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  margin-top: 10px;
+}
+
+.section-title h2 span { color: var(--purple); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-art {
+  background: linear-gradient(140deg,#eadbff,#ffe3ef);
+  border-radius: 25px;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  font-size: 100px;
+}
+
+.about-text h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.info-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.info-tags span {
+  background: #f0e7ff;
+  color: #7449bd;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.skills-section { background: #f7f1ff; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.skill {
+  background: white;
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #583a7c0d;
+  transition: .3s;
+}
+
+.skill:hover {
+  transform: translateY(-7px);
+}
+
+.skill .emoji { font-size: 36px; }
+
+.skill h3 {
+  margin: 12px 0 7px;
+  font-size: 17px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+}
+
+.project {
+  background: white;
+  border: 1px solid #eee6f5;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: .3s;
+  box-shadow: 0 8px 25px #583a7c0c;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px #583a7c20;
+}
+
+.project-banner {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+}
+
+.purple { background: #eadfff; }
+.green { background: #dff5eb; }
+.pink { background: #ffe2ef; }
+
+.project-content { padding: 24px; }
+
+.project-content h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 70px;
+}
+
+.tech {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.tech span {
+  background: #f1eaff;
+  color: #7750b8;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.project-link {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-note {
+  display: block;
+  font-size: 11px;
+  color: #968aa2;
+  margin-top: 10px;
+}
+
+.education {
+  background: linear-gradient(120deg,#f2eaff,#fff0f6);
+}
+
+.education-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 18px;
+  background: white;
+  border-left: 5px solid var(--purple);
+}
+
+.education-card h3 { margin-bottom: 10px; }
+
+.education-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.contact-box {
+  background: #281e3b;
+  color: white;
+  padding: 55px 25px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  color: #d0c5df;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.contact-box .btn {
+  background: #e987bb;
+  border-color: #e987bb;
+}
+
+.socials {
+  margin-top: 25px;
+}
+
+.socials a {
+  color: #e9b4d8;
+  margin: 0 12px;
+  font-size: 13px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #1d162c;
+  color: #c8bdd8;
+  font-size: 12px;
+}
+
+@media(max-width:850px) {
+  .hero-grid,.about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid { text-align: center; }
+  .hero p { margin: auto; }
+  .buttons { justify-content: center; }
+  .hero-art { max-width: 450px; width: 100%; margin: auto; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:600px) {
+  .container { width: 90%; }
+
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 20px #00000010;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero { padding: 70px 0; }
+  section { padding: 65px 0; }
+
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-grid { gap: 12px; }
+  .section-title h2 { font-size: 29px; }
+  .about-art { min-height: 220px; }
+  .contact-box h2 { font-size: 28px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">SHREYA<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">WELCOME TO MY PORTFOLIO ✨</div>
+
+      <h1>Hi, I'm <span>Shreya Raskar</span></h1>
+
+      <h2>Python Developer</h2>
+
+      <p>
+        A passionate aspiring developer who loves turning
+        ideas into reality through code. I enjoy learning
+        Python, building websites and exploring database
+        technologies.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn">Explore Projects ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="code-window">
+        <div class="window-top">
+          <div class="dot" style="background:#ff7777"></div>
+          <div class="dot" style="background:#ffce70"></div>
+          <div class="dot" style="background:#7ee0a1"></div>
+        </div>
+
+        <pre>
+<span class="highlight">class</span> Developer:
+
+  name = "Shreya"
+  role = "Python Developer"
+
+  skills = [
+    "Python",
+    "HTML",
+    "CSS",
+    "SQL"
+  ]
+
+  <span class="highlight">def</span> learn(self):
+      return "Keep Growing!"
+        </pre>
+      </div>
+      <div class="floating">🐍</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <small>GET TO KNOW ME</small>
+      <h2>About <span>Me</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-art">👩🏻‍💻</div>
+
+      <div class="about-text">
+        <h3>Hello! I'm Shreya Raskar.</h3>
+
+        <p>
+          I'm an aspiring Python Developer interested in
+          programming, web development and database
+          management. I enjoy exploring new technologies
+          and improving my problem-solving skills.
+        </p>
+
+        <p>
+          I have learned HTML, CSS, Python and SQL.
+          I believe in learning by doing and building
+          practical projects to strengthen my knowledge.
+          My goal is to grow as a developer and contribute
+          to meaningful projects.
+        </p>
+
+        <div class="info-tags">
+          <span>Python Developer</span>
+          <span>Creative Thinker</span>
+          <span>Always Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-title">
+      <small>MY TECHNICAL TOOLKIT</small>
+      <h2>Skills & <span>Technologies</span></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="emoji">🐍</div>
+        <h3>Python</h3>
+        <p>Programming & logic building</p>
+      </div>
+
+      <div class="skill">
+        <div class="emoji">🌐</div>
+        <h3>HTML</h3>
+        <p>Web structure & markup</p>
+      </div>
+
+      <div class="skill">
+        <div class="emoji">🎨</div>
+        <h3>CSS</h3>
+        <p>Styling & responsive design</p>
+      </div>
+
+      <div class="skill">
+        <div class="emoji">🗄️</div>
+        <h3>SQL</h3>
+        <p>Database & queries</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title">
+      <small>WHAT I'VE BEEN EXPLORING</small>
+      <h2>My Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project">
+        <div class="project-banner purple">💰</div>
+        <div class="project-content">
+          <h3>Personal Expense Tracker</h3>
+          <p>
+            A beginner-friendly application to record
+            daily expenses, organize spending categories
+            and calculate total monthly expenses.
+          </p>
+          <div class="tech">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Database</span>
+          </div>
+          <a class="project-link" href="#contact">
+            Project details ↗
+          </a>
+          <small class="project-note">
+            Project idea – repository coming soon.
+          </small>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-banner green">🎓</div>
+        <div class="project-content">
+          <h3>Student Management System</h3>
+          <p>
+            A simple student record management system
+            to add, update, search and delete student
+            information using Python and SQL.
+          </p>
+          <div class="tech">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>CRUD</span>
+          </div>
+          <a class="project-link" href="#contact">
+            Project details ↗
+          </a>
+          <small class="project-note">
+            Project idea – repository coming soon.
+          </small>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-banner pink">💻</div>
+        <div class="project-content">
+          <h3>Personal Portfolio Website</h3>
+          <p>
+            A responsive personal website designed
+            to showcase my introduction, technical
+            skills and development projects.
+          </p>
+          <div class="tech">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+          <a class="project-link" href="#home">
+            View this website ↗
+          </a>
+          <small class="project-note">
+            Portfolio website source code.
+          </small>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-title">
+      <small>MY LEARNING JOURNEY</small>
+      <h2>Education & <span>Growth</span></h2>
+    </div>
+
+    <div class="education-card">
+      <h3>📚 Continuous Learning</h3>
+      <p>
+        Currently developing my skills in Python,
+        HTML, CSS and SQL through learning,
+        practice and hands-on projects.
+      </p>
+      <br>
+      <p><strong>Career Interest:</strong> Python Development</p>
+      <p><strong>Current Level:</strong> Beginner</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="eyebrow" style="color:#f4a9d1">
+        HAVE A PROJECT IN MIND?
+      </div>
+
+      <h2>Let's Work Together!</h2>
+
+      <p>
+        I'm excited to connect, learn and explore
+        new opportunities in technology.
+      </p>
+
+      <!-- Replace this email with your actual email -->
+      <a class="btn" href="mailto:YOUR_EMAIL@example.com">
+        Say Hello ✉
+      </a>
+
+      <div class="socials">
+        <!-- Replace # with your actual profile URLs -->
+        <a href="https://github.com/" target="_blank"
+           rel="noopener noreferrer">GitHub ↗</a>
+
+        <a href="https://www.linkedin.com/" target="_blank"
+           rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Designed & Built with 💜 by Shreya Raskar</p>
+  <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+</script>
+
+</body>
+</html>
